@@ -342,18 +342,43 @@ footer a {
   </div>
 </section>
 
+
 <section class="archive" id="archive">
   <h2>أرشيف دفاتر تنس</h2>
+
   <p>
-    هنا ستجد المقالات المنشورة حسب موضوعاتها.
+    تصفح المقالات المنشورة وابحث في ذاكرة المدينة
+    وموضوعاتها المختلفة.
   </p>
-  <a href="#society">المجتمع</a>
-  <a href="#city">المدينة</a>
-  <a href="#culture">الثقافة</a>
-  <a href="#memory">الذاكرة</a>
-  <p>سيتم تنظيم الأرشيف زمنياً مع توسع المجلة.</p>
+
+  <div class="archive-tools">
+
+    <input
+      type="search"
+      id="archiveSearch"
+      placeholder="ابحث عن مقال..."
+    >
+
+    <select id="archiveCategory">
+      <option value="">كل التصنيفات</option>
+      <option value="مجتمع">دفاتر المجتمع</option>
+      <option value="مدينة">دفاتر المدينة</option>
+      <option value="ثقافة">دفاتر الثقافة</option>
+      <option value="ذاكرة">دفاتر الذاكرة</option>
+      <option value="دفاتر الرأي">دفاتر الرأي</option>
+    </select>
+
+  </div>
+
+  <div id="archiveResults">
+    <p>جاري تحميل الأرشيف...</p>
+  </div>
 </section>
 
+</section>
+<section class="section" id="opinion">
+  <h2 class="section-title">دفاتر الرأي</h2>
+</section>
 <section class="contribute" id="contribute">
   <h2>ساهم معنا</h2>
   <p>
@@ -406,6 +431,7 @@ function searchArticles() {
     if (matches) found++;
   });
 
+  
   if (query === "") {
     cards.forEach(function(card) {
       card.style.display = "block";
@@ -418,7 +444,11 @@ function searchArticles() {
   }
 }
 </script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="public-articles.js"></script>
+</body>
+</html>
 </body>
 </html>
