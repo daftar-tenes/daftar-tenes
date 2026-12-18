@@ -1,0 +1,424 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="دفاتر تنس مجلة رقمية مستقلة تهتم بالمجتمع والمدينة والثقافة والذاكرة المحلية.">
+<title>دفاتر تنس | مجلة المدينة والإنسان والمجتمع</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #f3f0e6;
+  color: #293b30;
+  font-family: Arial, sans-serif;
+  line-height: 2;
+}
+
+header {
+  background: #334b38;
+  color: white;
+  text-align: center;
+  padding: 32px 15px;
+}
+
+header h1 {
+  font-family: Georgia, serif;
+  font-size: 42px;
+  margin: 0;
+}
+
+header p {
+  color: #e1e5d4;
+  margin: 8px 0 0;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 15px 10px;
+  background: #e5e1d3;
+}
+
+nav a {
+  color: #354b39;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #8b9869;
+}
+
+.hero {
+  padding: 55px 20px;
+  text-align: center;
+  background: #dce2d1;
+}
+
+.hero span {
+  color: #718052;
+  font-size: 14px;
+}
+
+.hero h2 {
+  font-family: Georgia, serif;
+  font-size: 30px;
+}
+
+.hero p {
+  color: #526153;
+  max-width: 650px;
+  margin: auto;
+}
+
+.section {
+  max-width: 950px;
+  margin: 38px auto;
+  padding: 0 17px;
+  scroll-margin-top: 15px;
+}
+
+.section-title {
+  border-right: 4px solid #8b9869;
+  padding-right: 12px;
+  margin-bottom: 22px;
+}
+
+.card {
+  background: white;
+  border-radius: 8px;
+  padding: 23px;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 12px #00000008;
+}
+
+.card small {
+  color: #8b7954;
+}
+
+.card h3 {
+  color: #344b38;
+  font-size: 21px;
+}
+
+.card p {
+  line-height: 2;
+  color: #60685e;
+}
+
+.read-link {
+  display: inline-block;
+  color: #718052;
+  text-decoration: none;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+.read-link:hover {
+  color: #334b38;
+}
+
+.coming {
+  display: inline-block;
+  color: #8b7954;
+  background: #f3f0e6;
+  padding: 3px 13px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+.search-area {
+  max-width: 950px;
+  margin: 35px auto;
+  padding: 20px;
+  text-align: center;
+}
+
+.search-area input {
+  width: 100%;
+  max-width: 550px;
+  padding: 13px;
+  border: 1px solid #c9cdbd;
+  border-radius: 6px;
+  font-size: 16px;
+  direction: rtl;
+}
+
+.search-area button {
+  padding: 12px 22px;
+  margin: 8px;
+  border: none;
+  border-radius: 6px;
+  background: #334b38;
+  color: white;
+  cursor: pointer;
+}
+
+#searchMessage {
+  color: #8b7954;
+}
+
+.archive {
+  background: #e5e1d3;
+  padding: 28px 20px;
+  text-align: center;
+  scroll-margin-top: 15px;
+}
+
+.archive a {
+  color: #526b4e;
+  text-decoration: none;
+  margin: 8px;
+}
+
+.contribute {
+  max-width: 850px;
+  margin: 40px auto;
+  padding: 28px 20px;
+  background: white;
+  text-align: center;
+  border-radius: 8px;
+}
+
+.contribute p {
+  color: #60685e;
+}
+
+.contribute a {
+  display: inline-block;
+  background: #334b38;
+  color: white;
+  padding: 9px 20px;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.about {
+  background: #e5e1d3;
+  padding: 30px 22px;
+  text-align: center;
+  line-height: 2;
+  scroll-margin-top: 15px;
+}
+
+.about p {
+  max-width: 700px;
+  margin: auto;
+}
+
+footer {
+  background: #334b38;
+  color: white;
+  text-align: center;
+  padding: 25px;
+  font-size: 13px;
+}
+
+footer a {
+  color: #e1e5d4;
+  text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 34px;
+  }
+
+  .hero h2 {
+    font-size: 25px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .section {
+    margin: 28px auto;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>دفاتر تنس</h1>
+  <p>مجلة المدينة والإنسان والمجتمع</p>
+</header>
+
+<nav>
+  <a href="#home">الرئيسية</a>
+  <a href="#society">المجتمع</a>
+  <a href="#city">المدينة</a>
+  <a href="#culture">الثقافة</a>
+  <a href="#memory">الذاكرة</a>
+  <a href="#archive">الأرشيف</a>
+  <a href="#contribute">ساهم معنا</a>
+  <a href="#about">عن المجلة</a>
+</nav>
+
+<section class="hero" id="home">
+  <span>من قلب المدينة</span>
+  <h2>تنس... مدينة تستحق أن تُقرأ</h2>
+  <p>
+    نكتب عن الإنسان والمجتمع والمكان،
+    ونحاول فهم التحولات التي تصنع حياة المدينة.
+  </p>
+</section>
+
+<section class="search-area">
+  <h2>ابحث في دفاتر تنس</h2>
+  <input type="search" id="searchInput"
+    placeholder="اكتب كلمة للبحث عن مقال...">
+  <button onclick="searchArticles()">بحث</button>
+  <p id="searchMessage"></p>
+</section>
+
+<section class="section" id="society">
+  <h2 class="section-title">دفاتر المجتمع</h2>
+
+  <div class="card">
+    <small>سوسيولوجيا المدينة</small>
+    <h3>الميناء... حين تتجاوز العلاقات حدود العمل</h3>
+    <p>
+      كيف تتحول العلاقات المهنية داخل الميناء
+      إلى روابط اجتماعية تمتد إلى أحياء المدينة؟
+    </p>
+    <a class="read-link" href="article.html">اقرأ المقال ←</a>
+  </div>
+</section>
+
+<section class="section" id="city">
+  <h2 class="section-title">دفاتر المدينة</h2>
+
+  <div class="card">
+    <small>قراءة في المكان</small>
+    <h3>تنس بين موسمين</h3>
+    <p>
+      كيف يتغير إيقاع الحياة الاجتماعية بين
+      شتاء المدينة وصيفها؟
+    </p>
+    <span class="coming">قريباً</span>
+  </div>
+</section>
+
+<section class="section" id="culture">
+  <h2 class="section-title">دفاتر الثقافة</h2>
+
+  <div class="card">
+    <small>الثقافة والمدينة</small>
+    <h3>المقهى بوصفه فضاءً اجتماعياً</h3>
+    <p>
+      حين يصبح المقهى أكثر من مكان لشرب القهوة،
+      ويتحول إلى مساحة للقاء وتبادل العلاقات.
+    </p>
+    <span class="coming">قريباً</span>
+  </div>
+</section>
+
+<section class="section" id="memory">
+  <h2 class="section-title">دفاتر الذاكرة</h2>
+
+  <div class="card">
+    <small>ذاكرة تنس</small>
+    <h3>المدينة التي نحملها في ذاكرتنا</h3>
+    <p>
+      قراءة في الذاكرة المحلية وعلاقتها بالانتماء
+      والهوية الجماعية.
+    </p>
+    <span class="coming">قريباً</span>
+  </div>
+</section>
+
+<section class="archive" id="archive">
+  <h2>أرشيف دفاتر تنس</h2>
+  <p>
+    هنا ستجد المقالات المنشورة حسب موضوعاتها.
+  </p>
+  <a href="#society">المجتمع</a>
+  <a href="#city">المدينة</a>
+  <a href="#culture">الثقافة</a>
+  <a href="#memory">الذاكرة</a>
+  <p>سيتم تنظيم الأرشيف زمنياً مع توسع المجلة.</p>
+</section>
+
+<section class="contribute" id="contribute">
+  <h2>ساهم معنا</h2>
+  <p>
+    «دفاتر تنس» فضاء مفتوح لاستقبال مساهمات القراء:
+    مقالات، دراسات، شهادات، ذكريات وصور تاريخية
+    مرتبطة بالمدينة ومحيطها.
+  </p>
+  <p>
+    تخضع المساهمات للمراجعة التحريرية قبل النشر،
+    مع احترام حقوق أصحابها.
+  </p>
+  <a href="mailto:">راسل هيئة التحرير</a>
+  <p><small>سيتم تفعيل استقبال المساهمات إلكترونياً بعد إعداد وسيلة الإرسال.</small></p>
+</section>
+
+<section class="about" id="about">
+  <h2>عن دفاتر تنس</h2>
+  <p>
+    دفاتر تنس مجلة رقمية مستقلة،
+    تهتم بالشأن المحلي والسوسيولوجيا والثقافة
+    والذاكرة، وتسعى إلى تقديم قراءة مختلفة للمدينة.
+  </p>
+  <p>
+    نؤمن بأن المدينة ليست مباني وشوارع فقط،
+    بل هي أيضاً علاقات وذاكرة وتجارب إنسانية.
+  </p>
+</section>
+
+<footer>
+  <p>دفاتر تنس © 2026</p>
+  <p>المدينة تستحق أن تُقرأ</p>
+  <p><a href="#home">العودة إلى الأعلى ↑</a></p>
+</footer>
+
+<script>
+function searchArticles() {
+  const input = document.getElementById("searchInput");
+  const message = document.getElementById("searchMessage");
+  const query = input.value.trim().toLowerCase();
+  const cards = document.querySelectorAll(".card");
+
+  let found = 0;
+
+  cards.forEach(function(card) {
+    const content = card.innerText.toLowerCase();
+    const matches = query !== "" && content.includes(query);
+
+    card.style.display = matches ? "block" : "none";
+
+    if (matches) found++;
+  });
+
+  if (query === "") {
+    cards.forEach(function(card) {
+      card.style.display = "block";
+    });
+    message.textContent = "اكتب كلمة للبحث أولاً.";
+  } else if (found === 0) {
+    message.textContent = "لم نعثر على نتائج مطابقة.";
+  } else {
+    message.textContent = "عدد النتائج: " + found;
+  }
+}
+</script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+</body>
+</html>

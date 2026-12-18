@@ -1,0 +1,20 @@
+{
+  "name": "دفاتر تنس",
+  "short_name": "دفاتر تنس",
+  "description": "مجلة رقمية مستقلة للمعرفة والتحليل والتوثيق حول مدينة تنس",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbfaf7",
+  "theme_color": "#173d43",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
