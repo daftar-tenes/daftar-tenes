@@ -51,7 +51,7 @@ const categoryInput = $("category");
 const excerptInput = $("excerpt");
 const contentInput = $("content");
 const authorInput = $("author");
-
+const reviewerInput = $("reviewer");
 const previewBtn = $("previewBtn");
 const saveDraftBtn = $("saveDraftBtn");
 const publishBtn = $("publishBtn");
@@ -200,10 +200,12 @@ function getArticleFormData(published) {
     author_name: authorInput
       ? authorInput.value.trim()
       : EDITORIAL_AUTHOR,
+    editor_name: reviewerInput
+      ? reviewerInput.value.trim()
+      : "",
     published
   };
 }
-
 function validateArticle(data) {
   if (!data.title) {
     showMessage(adminMessage, "يرجى إدخال عنوان المقال.", "error");
@@ -247,6 +249,7 @@ function previewArticle() {
 
   const data = getArticleFormData(false);
   const authorName = data.author_name || EDITORIAL_AUTHOR;
+const reviewerName = data.editor_name || "";
 
   if (!data.title && !data.content) {
     showMessage(adminMessage, "أدخل عنوان المقال ومحتواه أولاً.", "error");
@@ -260,7 +263,8 @@ function previewArticle() {
       <div class="preview-content">
         ${escapeHTML(data.content).replace(/\n/g, "<br>")}
       </div>
-      <p>الكاتب: ${escapeHTML(authorName)}</p>
+      <p>تحرير: ${escapeHTML(authorName)}</p>
+${reviewerName ? `<p>مراجعة: ${escapeHTML(reviewerName)}</p>` : ""}
     </div>
   `;
 
@@ -289,7 +293,7 @@ function resetArticleForm() {
     cancelEditBtn.style.display = "none";
   }
 
-  hideMessage(adminMessage);
+  
 }
 
 // =====================================
@@ -329,14 +333,19 @@ function renderArticles() {
     const status = article.published ? "منشور" : "مسودة";
     const statusClass = article.published ? "published" : "draft";
     const authorName = article.author_name || EDITORIAL_AUTHOR;
+const reviewerName = article.editor_name || "";
 
     return `
       <div class="article-item" data-id="${escapeHTML(article.id)}">
         <h3>${escapeHTML(article.title)}</h3>
 
         <p>
-          الكاتب: ${escapeHTML(authorName)}
-        </p>
+  محرر المقال: ${escapeHTML(authorName)}
+</p>
+
+<p>
+  مراجع المقال: ${escapeHTML(reviewerName || "لم يحدد")}
+</p>
 
         <p>
           التصنيف: ${escapeHTML(article.category || "غير مصنف")}
@@ -390,8 +399,12 @@ function editArticle(id) {
   if (contentInput) contentInput.value = article.content || "";
 
   if (authorInput) {
-    authorInput.value = article.author_name || EDITORIAL_AUTHOR;
-  }
+  authorInput.value = article.author_name || EDITORIAL_AUTHOR;
+}
+
+if (reviewerInput) {
+  reviewerInput.value = article.editor_name || "";
+}
 
   if (cancelEditBtn) {
     cancelEditBtn.style.display = "inline-block";
@@ -433,6 +446,7 @@ async function saveArticle(published) {
       category: data.category,
       excerpt: data.excerpt,
       content: data.content,
+      editor_name: data.editor_name,
       published: published
     };
 
@@ -443,9 +457,7 @@ async function saveArticle(published) {
 
       // الاحتفاظ باسم الكاتب الأصلي عند تعديل المقال
       articleData.author_name =
-        existingArticle && existingArticle.author_name
-          ? existingArticle.author_name
-          : EDITORIAL_AUTHOR;
+  data.author_name || EDITORIAL_AUTHOR;
 
       if (published) {
         articleData.published_at =
@@ -470,7 +482,8 @@ async function saveArticle(published) {
       );
     } else {
       // كل مقال جديد ينشئه المدير يكون باسم هيئة التحرير
-      articleData.author_name = EDITORIAL_AUTHOR;
+      articleData.author_name =
+  data.author_name || EDITORIAL_AUTHOR;
       articleData.published_at = published ? now : null;
 
       const { error } = await supabaseClient
