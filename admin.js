@@ -308,6 +308,7 @@ async function loadArticles() {
   const { data, error } = await supabaseClient
     .from("articles")
     .select("*")
+    
     .order("created_at", { ascending: false });
 
   if (error) {
@@ -572,7 +573,8 @@ async function loadSubmissions() {
       status,
       created_at,
       converted_to_article_id
-    `)
+        `)
+    .eq("status", "pending")
     .order("created_at", { ascending: false });
 
   if (error) {
@@ -778,6 +780,33 @@ async function rejectSubmission(id) {
       "error"
     );
   }
+}
+
+// =====================================
+// ربط أزرار إدارة مساهمات القراء
+// =====================================
+
+if (submissionsList) {
+  submissionsList.addEventListener("click", event => {
+    const button = event.target.closest("button[data-action]");
+
+    if (!button || !submissionsList.contains(button)) return;
+
+    const id = button.dataset.id;
+    const action = button.dataset.action;
+
+    if (action === "toggle-submission") {
+      toggleSubmission(id);
+    }
+
+    if (action === "accept-submission") {
+      acceptSubmission(id);
+    }
+
+    if (action === "reject-submission") {
+      rejectSubmission(id);
+    }
+  });
 }
 
 // =====================================

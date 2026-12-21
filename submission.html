@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>ساهم معنا | دفاتر تنس</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      background: #f4f6f5;
+      color: #263b3b;
+      line-height: 1.8;
+    }
+
+    header {
+      background: #174b4b;
+      color: white;
+      text-align: center;
+      padding: 30px 15px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 27px;
+    }
+
+    header p {
+      margin: 8px 0 0;
+      color: #e0eeee;
+    }
+
+    .container {
+      max-width: 750px;
+      margin: 35px auto;
+      padding: 25px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+    }
+
+    .intro {
+      margin-bottom: 25px;
+      color: #526565;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccd6d4;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 15px;
+      background: #fff;
+      color: #263b3b;
+    }
+
+    textarea {
+      min-height: 190px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #287878;
+    }
+
+    .hint {
+      font-size: 13px;
+      color: #718080;
+      margin-top: 4px;
+    }
+
+    button {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 7px;
+      background: #174b4b;
+      color: white;
+      font-family: inherit;
+      font-size: 17px;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    #formMessage {
+      display: none;
+      margin-top: 18px;
+      padding: 12px;
+      border-radius: 7px;
+      text-align: center;
+    }
+
+    #formMessage.success {
+      display: block;
+      background: #e5f4e9;
+      color: #236338;
+    }
+
+    #formMessage.error {
+      display: block;
+      background: #fbe8e8;
+      color: #a12d2d;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #718080;
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        margin: 18px 12px;
+        padding: 18px;
+      }
+
+      header h1 {
+        font-size: 23px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>ساهم في دفاتر تنس</h1>
+    <p>مساحة مفتوحة للكتابة والتوثيق والمشاركة</p>
+  </header>
+
+  <main class="container">
+
+    <div class="intro">
+      <p>
+        تدعوكم مجلة دفاتر تنس إلى المساهمة بمقالاتكم
+        ودراساتكم وشهاداتكم وذكرياتكم المرتبطة بمدينة تنس
+        ومحيطها.
+      </p>
+
+      <p>
+        تخضع جميع المساهمات للمراجعة التحريرية قبل النشر،
+        وسيتم الاحتفاظ بحقوق أصحابها.
+      </p>
+    </div>
+
+    <form id="submissionForm">
+
+      <div class="form-group">
+        <label for="author_name">الاسم الكامل *</label>
+        <input
+          type="text"
+          id="author_name"
+          maxlength="100"
+          required
+          placeholder="أدخل اسمك الكامل">
+      </div>
+
+      <div class="form-group">
+        <label for="author_email">البريد الإلكتروني *</label>
+        <input
+          type="email"
+          id="author_email"
+          maxlength="254"
+          required
+          placeholder="example@email.com">
+      </div>
+
+      <div class="form-group">
+        <label for="title">عنوان المساهمة *</label>
+        <input
+          type="text"
+          id="title"
+          minlength="3"
+          maxlength="200"
+          required
+          placeholder="اكتب عنوان المقال">
+      </div>
+
+      <div class="form-group">
+        <label for="category">قسم المساهمة *</label>
+
+        <select id="category" required>
+          <option value="">اختر القسم</option>
+          <option value="مجتمع">دفاتر المجتمع</option>
+          <option value="مدينة">دفاتر المدينة</option>
+          <option value="ثقافة">دفاتر الثقافة</option>
+          <option value="ذاكرة">دفاتر الذاكرة</option>
+          <option value="دفاتر الرأي">دفاتر الرأي</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="excerpt">ملخص المساهمة</label>
+        <textarea
+          id="excerpt"
+          maxlength="1000"
+          style="min-height: 90px"
+          placeholder="ملخص مختصر عن موضوع المقال (اختياري)"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="content">نص المساهمة *</label>
+        <textarea
+          id="content"
+          minlength="50"
+          maxlength="30000"
+          required
+          placeholder="اكتب نص مساهمتك هنا..."></textarea>
+
+        <div class="hint">
+          يجب ألا يقل النص عن 50 حرفاً.
+        </div>
+      </div>
+
+      <button type="submit" id="submitButton">
+        إرسال المساهمة
+      </button>
+
+      <div id="formMessage"></div>
+
+    </form>
+
+  </main>
+
+  <footer>
+    جميع الحقوق محفوظة لمجلة دفاتر تنس
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+
+  <script>
+    const submissionForm = document.getElementById("submissionForm");
+    const submitButton = document.getElementById("submitButton");
+    const formMessage = document.getElementById("formMessage");
+
+    function showFormMessage(message, type) {
+      formMessage.textContent = message;
+      formMessage.className = type;
+    }
+
+    submissionForm.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      if (typeof supabaseClient === "undefined") {
+        showFormMessage(
+          "تعذر الاتصال بقاعدة البيانات. يرجى المحاولة لاحقاً.",
+          "error"
+        );
+        return;
+      }
+
+      const submission = {
+        author_name: document.getElementById("author_name").value.trim(),
+        author_email: document.getElementById("author_email").value.trim(),
+        title: document.getElementById("title").value.trim(),
+        category: document.getElementById("category").value,
+        excerpt: document.getElementById("excerpt").value.trim(),
+        content: document.getElementById("content").value.trim(),
+        status: "pending"
+      };
+
+      if (
+        submission.author_name.length < 2 ||
+        submission.author_name.length > 100 ||
+        submission.author_email.length < 5 ||
+        submission.author_email.length > 254 ||
+        submission.title.length < 3 ||
+        submission.title.length > 200 ||
+        submission.content.length < 50 ||
+        submission.content.length > 30000 ||
+        !submission.category
+      ) {
+        showFormMessage(
+          "يرجى مراجعة البيانات والتأكد من استيفاء الشروط.",
+          "error"
+        );
+        return;
+      }
+
+      submitButton.disabled = true;
+      submitButton.textContent = "جارٍ إرسال المساهمة...";
+
+      try {
+        const { error } = await supabaseClient
+          .from("submissions")
+          .insert([submission]);
+
+        if (error) {
+          console.error("Submission error:", error);
+          showFormMessage(
+            "تعذر إرسال المساهمة: " + error.message,
+            "error"
+          );
+          return;
+        }
+
+        submissionForm.reset();
+
+        showFormMessage(
+          "تم إرسال مساهمتك بنجاح. شكراً لمشاركتك، وستتم مراجعتها قبل النشر.",
+          "success"
+        );
+
+      } catch (error) {
+        console.error(error);
+
+        showFormMessage(
+          "حدث خطأ أثناء الإرسال. يرجى المحاولة مرة أخرى.",
+          "error"
+        );
+
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "إرسال المساهمة";
+      }
+    });
+  </script>
+
+</body>
+</html>
