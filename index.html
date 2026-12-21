@@ -5,7 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="دفاتر تنس مجلة رقمية مستقلة تهتم بالمجتمع والمدينة والثقافة والذاكرة المحلية.">
-<title>دفاتر تنس | مجلة المدينة والإنسان والمجتمع</title>
+<meta name="theme-color" content="#293d30">
+<title>دفاتر تنس | المدينة تستحق أن تُقرأ</title>
 
 <style>
 * {
@@ -14,108 +15,416 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 85px;
 }
 
 body {
   margin: 0;
-  background: #f3f0e6;
-  color: #293b30;
+  background: #f5f2e9;
+  color: #293d30;
   font-family: Arial, sans-serif;
-  line-height: 2;
+  line-height: 1.9;
 }
 
+a {
+  transition: 0.25s ease;
+}
+
+/* رأس المجلة */
 header {
-  background: #334b38;
+  position: relative;
+  overflow: hidden;
+  background: #293d30;
   color: white;
   text-align: center;
-  padding: 32px 15px;
+  padding: 38px 15px 32px;
+  border-bottom: 4px solid #a49b70;
+}
+
+.header-mark {
+  color: #d4cba7;
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+}
+
+/* العنوان والدفاتر بجانبه */
+.title-with-books {
+  display: inline-flex;
+  flex-direction: row;
+  direction: rtl;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 108px;
 }
 
 header h1 {
   font-family: Georgia, serif;
-  font-size: 42px;
+  font-size: 48px;
   margin: 0;
+  letter-spacing: 1px;
+  display: inline-block;
+  position: relative;
+
+  background: linear-gradient(
+    110deg,
+    #e8dfc5 15%,
+    #f8f2df 35%,
+    #ffffff 50%,
+    #c9b77e 65%,
+    #f5edda 85%
+  );
+
+  background-size: 250% auto;
+  background-position: 100% center;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+
+  animation:
+    titleEntrance 1.3s cubic-bezier(.22,.68,0,1) both,
+    titleShine 2s ease-in-out 1.2s 1 both;
+}
+
+@keyframes titleEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(5px);
+    letter-spacing: 7px;
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+    letter-spacing: 1px;
+  }
+}
+
+@keyframes titleShine {
+  0% {
+    background-position: 100% center;
+  }
+
+  100% {
+    background-position: 0% center;
+  }
+}
+
+/* مجموعة الدفاتر بجانب العنوان */
+.book-stack {
+  position: relative;
+  width: 76px;
+  height: 108px;
+  flex-shrink: 0;
+  direction: ltr;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* الشكل المستطيل البسيط للدفاتر */
+.book {
+  position: absolute;
+  left: 5px;
+  width: 64px;
+  height: 17px;
+  border-radius: 2px;
+  opacity: 0;
+
+  transform: translateY(-190px) rotate(-5deg);
+
+  box-shadow: 0 3px 7px rgba(0,0,0,.25);
+
+  animation: bookDrop 1.35s cubic-bezier(.22,.68,.25,1) both;
+}
+
+/* الدفتر الأول */
+.book-one {
+  top: 4px;
+  z-index: 5;
+  background: linear-gradient(110deg, #b99a68, #8d7048);
+  animation-delay: .45s;
+}
+
+/* الدفتر الثاني */
+.book-two {
+  top: 23px;
+  left: 1px;
+  z-index: 4;
+  background: linear-gradient(110deg, #71845f, #405b43);
+  animation-delay: .65s;
+}
+
+/* الدفتر الثالث */
+.book-three {
+  top: 42px;
+  left: 7px;
+  z-index: 3;
+  background: linear-gradient(110deg, #c3aa7c, #92764d);
+  animation-delay: .85s;
+}
+
+/* الدفتر الرابع */
+.book-four {
+  top: 61px;
+  left: 2px;
+  z-index: 2;
+  background: linear-gradient(110deg, #526c59, #293d30);
+  animation-delay: 1.05s;
+}
+
+/* الدفتر الخامس */
+.book-five {
+  top: 80px;
+  left: 6px;
+  z-index: 1;
+  background: linear-gradient(110deg, #a77b55, #684831);
+  animation-delay: 1.25s;
+}
+
+/* خطوط بسيطة على الأغلفة */
+.book::after {
+  content: "";
+  position: absolute;
+  left: 17px;
+  top: 5px;
+  width: 30px;
+  height: 5px;
+  border-top: 1px solid rgba(255,255,255,.35);
+  border-bottom: 1px solid rgba(255,255,255,.2);
+}
+
+/* حركة نزول الدفاتر */
+@keyframes bookDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-190px) rotate(-5deg);
+  }
+
+  75% {
+    opacity: 1;
+    transform: translateY(5px) rotate(1.5deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0);
+  }
+}
+
+/* تقليل الحركة حسب إعدادات الجهاز */
+@media (prefers-reduced-motion: reduce) {
+  header h1 {
+    animation: none;
+    background: none;
+    color: #f5f0df;
+    -webkit-text-fill-color: #f5f0df;
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+
+  .book {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
 }
 
 header p {
-  color: #e1e5d4;
-  margin: 8px 0 0;
+  color: #e1e4d9;
+  margin: 5px 0 0;
+  font-size: 15px;
 }
 
+/* قائمة التنقل */
 nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 20px;
-  padding: 15px 10px;
-  background: #e5e1d3;
+  gap: 8px 23px;
+  padding: 13px 12px;
+  background: #ebe7da;
+  border-bottom: 1px solid #d8d3c4;
+  box-shadow: 0 3px 12px #00000008;
 }
 
 nav a {
   color: #354b39;
   text-decoration: none;
   font-size: 14px;
+  font-weight: bold;
 }
 
 nav a:hover {
-  color: #8b9869;
+  color: #9a885c;
 }
 
+/* الواجهة الافتتاحية */
 .hero {
-  padding: 55px 20px;
+  position: relative;
   text-align: center;
-  background: #dce2d1;
+  padding: 100px 20px 110px;
+  background:
+    linear-gradient(
+      rgba(25, 42, 32, 0.48),
+      rgba(25, 42, 32, 0.62)
+    ),
+    url("https://tahwissa.app/_next/image?q=75&url=https%3A%2F%2Ftahwissa.app%2F%2Fuploads%2Foffers%2F11007%2Fvisite-sidi-merouane-tenes-chlef-i1-thumb.webp&w=3840")
+    center 55% / cover no-repeat;
+  border-bottom: 4px solid #a49b70;
 }
 
 .hero span {
-  color: #718052;
+  color: #e5d9b4;
   font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 2px;
 }
 
 .hero h2 {
   font-family: Georgia, serif;
-  font-size: 30px;
+  font-size: 38px;
+  line-height: 1.5;
+  margin: 15px 0;
+  color: white;
+  text-shadow: 0 2px 8px #00000080;
 }
 
 .hero p {
-  color: #526153;
+  color: #f2f0e8;
   max-width: 650px;
-  margin: auto;
+  margin: 0 auto;
+  font-size: 16px;
+  text-shadow: 0 1px 5px #00000080;
 }
 
+.hero-line {
+  width: 65px;
+  height: 3px;
+  background: #d4cba7;
+  margin: 25px auto 0;
+}
+
+/* صندوق متابعة المجلة */
+.follow-box {
+  width: calc(100% - 30px);
+  max-width: 400px;
+  margin: 45px auto 0;
+  padding: 13px 18px 12px;
+  background: rgba(41, 61, 48, 0.68);
+  border: 1px solid rgba(212, 203, 167, 0.55);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  text-align: center;
+}
+
+.follow-box p {
+  color: #f5f2e9;
+  margin: 0 0 9px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.follow-button {
+  border: 1px solid #d4cba7;
+  border-radius: 7px;
+  background: #d4cba7;
+  color: #293d30;
+  padding: 8px 23px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.follow-button:hover {
+  background: #eee7cf;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.follow-button:disabled {
+  cursor: default;
+  opacity: 0.85;
+  transform: none;
+  box-shadow: none;
+}
+
+.follow-count {
+  display: block;
+  color: #e5d9b4;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.follow-message {
+  min-height: 20px;
+  color: #f2f0e8;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+/* أقسام المجلة */
 .section {
-  max-width: 950px;
-  margin: 38px auto;
-  padding: 0 17px;
-  scroll-margin-top: 15px;
+  max-width: 1100px;
+  margin: 55px auto;
+  padding: 0 22px;
+  scroll-margin-top: 85px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
 }
 
 .section-title {
-  border-right: 4px solid #8b9869;
-  padding-right: 12px;
-  margin-bottom: 22px;
+  grid-column: 1 / -1;
+  border-right: 5px solid #8b9869;
+  padding-right: 15px;
+  margin: 0 0 8px;
+  color: #304635;
+  font-size: 24px;
 }
 
+/* بطاقات المقالات */
 .card {
-  background: white;
-  border-radius: 8px;
-  padding: 23px;
-  margin-bottom: 18px;
-  box-shadow: 0 3px 12px #00000008;
+  background: #fffefa;
+  border: 1px solid #ebe7dc;
+  border-radius: 10px;
+  padding: 25px;
+  margin-bottom: 0;
+  box-shadow: 0 5px 18px #293d3009;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 24px #293d3015;
 }
 
 .card small {
   color: #8b7954;
+  font-size: 12px;
 }
 
 .card h3 {
   color: #344b38;
-  font-size: 21px;
+  font-size: 20px;
+  line-height: 1.7;
+  margin: 10px 0;
 }
 
 .card p {
   line-height: 2;
-  color: #60685e;
+  color: #626b60;
+  font-size: 14px;
 }
 
 .read-link {
@@ -123,73 +432,95 @@ nav a:hover {
   color: #718052;
   text-decoration: none;
   font-weight: bold;
-  margin-top: 8px;
+  margin-top: 10px;
+  font-size: 14px;
 }
 
 .read-link:hover {
-  color: #334b38;
+  color: #293d30;
 }
 
 .coming {
   display: inline-block;
   color: #8b7954;
-  background: #f3f0e6;
-  padding: 3px 13px;
+  background: #f2efe4;
+  padding: 4px 14px;
   border-radius: 20px;
-  font-size: 13px;
+  font-size: 12px;
 }
 
-.search-area {
-  max-width: 950px;
-  margin: 35px auto;
-  padding: 20px;
-  text-align: center;
-}
-
-.search-area input {
-  width: 100%;
-  max-width: 550px;
-  padding: 13px;
-  border: 1px solid #c9cdbd;
-  border-radius: 6px;
-  font-size: 16px;
-  direction: rtl;
-}
-
-.search-area button {
-  padding: 12px 22px;
-  margin: 8px;
-  border: none;
-  border-radius: 6px;
-  background: #334b38;
-  color: white;
-  cursor: pointer;
-}
-
-#searchMessage {
-  color: #8b7954;
-}
-
+/* الأرشيف */
 .archive {
-  background: #e5e1d3;
-  padding: 28px 20px;
+  background: #eae6d9;
+  padding: 55px 20px;
   text-align: center;
-  scroll-margin-top: 15px;
+  scroll-margin-top: 75px;
 }
 
-.archive a {
-  color: #526b4e;
-  text-decoration: none;
-  margin: 8px;
+.archive h2 {
+  color: #304635;
+  font-size: 27px;
+  margin-top: 0;
 }
 
-.contribute {
-  max-width: 850px;
-  margin: 40px auto;
-  padding: 28px 20px;
+.archive > p {
+  color: #60685e;
+}
+
+.archive-tools {
+  max-width: 780px;
+  margin: 28px auto;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.archive-tools input,
+.archive-tools select {
+  flex: 1;
+  min-width: 200px;
+  padding: 14px;
+  border: 1px solid #c9cdbd;
+  border-radius: 7px;
+  font-size: 15px;
   background: white;
+  color: #293b30;
+  direction: rtl;
+  outline: none;
+}
+
+.archive-tools input:focus,
+.archive-tools select:focus {
+  border-color: #718052;
+  box-shadow: 0 0 0 3px #71805220;
+}
+
+#archiveResults {
+  max-width: 950px;
+  margin: 25px auto 0;
+  text-align: right;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+#archiveResults .card {
+  text-align: right;
+}
+
+/* المساهمة */
+.contribute {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 38px 25px;
+  background: #fffefa;
   text-align: center;
-  border-radius: 8px;
+  border-radius: 10px;
+  border: 1px solid #ebe7dc;
+}
+
+.contribute h2 {
+  color: #304635;
 }
 
 .contribute p {
@@ -200,29 +531,40 @@ nav a:hover {
   display: inline-block;
   background: #334b38;
   color: white;
-  padding: 9px 20px;
+  padding: 11px 25px;
   text-decoration: none;
-  border-radius: 5px;
+  border-radius: 6px;
+  margin-top: 10px;
 }
 
+.contribute a:hover {
+  background: #718052;
+}
+
+/* عن المجلة */
 .about {
-  background: #e5e1d3;
-  padding: 30px 22px;
+  background: #e9e5d8;
+  padding: 48px 22px;
   text-align: center;
-  line-height: 2;
-  scroll-margin-top: 15px;
+  scroll-margin-top: 75px;
+}
+
+.about h2 {
+  color: #304635;
 }
 
 .about p {
-  max-width: 700px;
-  margin: auto;
+  max-width: 720px;
+  margin: 12px auto;
+  color: #586455;
 }
 
+/* التذييل */
 footer {
-  background: #334b38;
+  background: #293d30;
   color: white;
   text-align: center;
-  padding: 25px;
+  padding: 30px 15px;
   font-size: 13px;
 }
 
@@ -231,21 +573,97 @@ footer a {
   text-decoration: none;
 }
 
-@media (max-width: 600px) {
+footer a:hover {
+  color: #d4cba7;
+}
+
+/* الهواتف */
+@media (max-width: 650px) {
+  header {
+    padding: 28px 12px;
+  }
+
   header h1 {
-    font-size: 34px;
+    font-size: 37px;
+  }
+
+  .title-with-books {
+    gap: 12px;
+    min-height: 90px;
+  }
+
+  .book-stack {
+    transform: scale(.78);
+    transform-origin: center center;
+  }
+
+  nav {
+    gap: 9px 15px;
+    padding: 12px 8px;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+
+  .hero {
+    padding: 75px 18px;
+    background-position: center center;
   }
 
   .hero h2 {
-    font-size: 25px;
+    font-size: 27px;
   }
 
-  .card {
-    padding: 18px;
+  .hero p {
+    font-size: 14px;
+  }
+
+  .follow-box {
+    max-width: 360px;
+    margin-top: 38px;
+    padding: 12px 15px;
   }
 
   .section {
-    margin: 28px auto;
+    margin: 38px auto;
+    padding: 0 15px;
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .section-title {
+    font-size: 21px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .card h3 {
+    font-size: 18px;
+  }
+
+  .archive {
+    padding: 40px 15px;
+  }
+
+  .archive-tools {
+    flex-direction: column;
+  }
+
+  .archive-tools input,
+  .archive-tools select {
+    width: 100%;
+  }
+
+  #archiveResults {
+    grid-template-columns: 1fr;
+  }
+
+  .contribute {
+    margin: 35px 15px;
+    padding: 28px 18px;
   }
 }
 </style>
@@ -254,7 +672,20 @@ footer a {
 <body>
 
 <header>
-  <h1>دفاتر تنس</h1>
+  <div class="header-mark">مجلة رقمية مستقلة</div>
+
+  <div class="title-with-books">
+    <h1>دفاتر تنس</h1>
+
+    <div class="book-stack" aria-label="دفاتر ترمز إلى أقسام المجلة الخمسة">
+      <span class="book book-one"></span>
+      <span class="book book-two"></span>
+      <span class="book book-three"></span>
+      <span class="book book-four"></span>
+      <span class="book book-five"></span>
+    </div>
+  </div>
+
   <p>مجلة المدينة والإنسان والمجتمع</p>
 </header>
 
@@ -264,6 +695,7 @@ footer a {
   <a href="#city">المدينة</a>
   <a href="#culture">الثقافة</a>
   <a href="#memory">الذاكرة</a>
+  <a href="#opinion">دفاتر الرأي</a>
   <a href="#archive">الأرشيف</a>
   <a href="#contribute">ساهم معنا</a>
   <a href="#about">عن المجلة</a>
@@ -271,33 +703,34 @@ footer a {
 
 <section class="hero" id="home">
   <span>من قلب المدينة</span>
-  <h2>تنس... مدينة تستحق أن تُقرأ</h2>
+  <h2>المدينة تستحق أن تُقرأ</h2>
+
   <p>
     نكتب عن الإنسان والمجتمع والمكان،
-    ونحاول فهم التحولات التي تصنع حياة المدينة.
+    ونحاول فهم التحولات التي تصنع حياة تنس.
+    نقرأ المدينة من خلال ذاكرتها وعلاقاتها وتجارب سكانها.
   </p>
-</section>
 
-<section class="search-area">
-  <h2>ابحث في دفاتر تنس</h2>
-  <input type="search" id="searchInput"
-    placeholder="اكتب كلمة للبحث عن مقال...">
-  <button onclick="searchArticles()">بحث</button>
-  <p id="searchMessage"></p>
+  <div class="hero-line"></div>
+
+  <!-- متابعة المجلة -->
+  <div class="follow-box">
+    <p>كن من قراء دفاتر تنس، وتابع جديد مقالاتنا.</p>
+
+    <button type="button" id="followButton" class="follow-button">
+      تابع المجلة
+    </button>
+
+    <span class="follow-count" id="followerCount">
+      جاري تحميل عدد المتابعين...
+    </span>
+
+    <div class="follow-message" id="followMessage" aria-live="polite"></div>
+  </div>
 </section>
 
 <section class="section" id="society">
   <h2 class="section-title">دفاتر المجتمع</h2>
-
-  <div class="card">
-    <small>سوسيولوجيا المدينة</small>
-    <h3>الميناء... حين تتجاوز العلاقات حدود العمل</h3>
-    <p>
-      كيف تتحول العلاقات المهنية داخل الميناء
-      إلى روابط اجتماعية تمتد إلى أحياء المدينة؟
-    </p>
-    <a class="read-link" href="article.html">اقرأ المقال ←</a>
-  </div>
 </section>
 
 <section class="section" id="city">
@@ -342,6 +775,9 @@ footer a {
   </div>
 </section>
 
+<section class="section" id="opinion">
+  <h2 class="section-title">دفاتر الرأي</h2>
+</section>
 
 <section class="archive" id="archive">
   <h2>أرشيف دفاتر تنس</h2>
@@ -352,11 +788,11 @@ footer a {
   </p>
 
   <div class="archive-tools">
-
     <input
       type="search"
       id="archiveSearch"
       placeholder="ابحث عن مقال..."
+      autocomplete="off"
     >
 
     <select id="archiveCategory">
@@ -367,7 +803,6 @@ footer a {
       <option value="ذاكرة">دفاتر الذاكرة</option>
       <option value="دفاتر الرأي">دفاتر الرأي</option>
     </select>
-
   </div>
 
   <div id="archiveResults">
@@ -375,36 +810,25 @@ footer a {
   </div>
 </section>
 
-</section>
-<section class="section" id="opinion">
-  <h2 class="section-title">دفاتر الرأي</h2>
-</section>
 <section class="contribute" id="contribute">
   <h2>ساهم معنا</h2>
+
   <p>
     «دفاتر تنس» فضاء مفتوح لاستقبال مساهمات القراء:
     مقالات، دراسات، شهادات، ذكريات وصور تاريخية
     مرتبطة بالمدينة ومحيطها.
   </p>
+
   <p>
     تخضع المساهمات للمراجعة التحريرية قبل النشر،
     مع احترام حقوق أصحابها.
   </p>
-  <a href="mailto:">راسل هيئة التحرير</a>
-  <p><small>سيتم تفعيل استقبال المساهمات إلكترونياً بعد إعداد وسيلة الإرسال.</small></p>
+
+  <a href="submission.html" class="contribute-btn">
+    أرسل مساهمتك
+  </a>
 </section>
 
-<section class="about" id="about">
-  <h2>عن دفاتر تنس</h2>
-  <p>
-    دفاتر تنس مجلة رقمية مستقلة،
-    تهتم بالشأن المحلي والسوسيولوجيا والثقافة
-    والذاكرة، وتسعى إلى تقديم قراءة مختلفة للمدينة.
-  </p>
-  <p>
-    نؤمن بأن المدينة ليست مباني وشوارع فقط،
-    بل هي أيضاً علاقات وذاكرة وتجارب إنسانية.
-  </p>
 </section>
 
 <footer>
@@ -413,42 +837,123 @@ footer a {
   <p><a href="#home">العودة إلى الأعلى ↑</a></p>
 </footer>
 
-<script>
-function searchArticles() {
-  const input = document.getElementById("searchInput");
-  const message = document.getElementById("searchMessage");
-  const query = input.value.trim().toLowerCase();
-  const cards = document.querySelectorAll(".card");
-
-  let found = 0;
-
-  cards.forEach(function(card) {
-    const content = card.innerText.toLowerCase();
-    const matches = query !== "" && content.includes(query);
-
-    card.style.display = matches ? "block" : "none";
-
-    if (matches) found++;
-  });
-
-  
-  if (query === "") {
-    cards.forEach(function(card) {
-      card.style.display = "block";
-    });
-    message.textContent = "اكتب كلمة للبحث أولاً.";
-  } else if (found === 0) {
-    message.textContent = "لم نعثر على نتائج مطابقة.";
-  } else {
-    message.textContent = "عدد النتائج: " + found;
-  }
-}
-</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
 <script src="public-articles.js"></script>
-</body>
-</html>
+
+<!-- نظام متابعة دفاتر تنس -->
+<script>
+document.addEventListener("DOMContentLoaded", async function () {
+
+  const button = document.getElementById("followButton");
+  const countElement = document.getElementById("followerCount");
+  const messageElement = document.getElementById("followMessage");
+
+  const followerIdKey = "daftarTenesFollowerId";
+  const followedKey = "daftarTenesFollowed";
+
+  function showMessage(message) {
+    messageElement.textContent = message;
+  }
+
+  function displayCount(count) {
+    const number = Number(count);
+
+    if (Number.isFinite(number)) {
+      countElement.textContent =
+        number.toLocaleString("ar-DZ") + " متابع";
+    } else {
+      countElement.textContent = "تعذر عرض عدد المتابعين";
+    }
+  }
+
+  function createFollowerId() {
+    if (window.crypto && typeof window.crypto.randomUUID === "function") {
+      return window.crypto.randomUUID();
+    }
+
+    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function(c) {
+      const r = Math.random() * 16 | 0;
+      const v = c === "x" ? r : (r & 0x3 | 0x8);
+      return v.toString(16);
+    });
+  }
+
+  if (typeof supabaseClient === "undefined") {
+    countElement.textContent = "تعذر الاتصال بقاعدة البيانات";
+    button.disabled = true;
+    return;
+  }
+
+  // تحميل العدد الحالي
+  async function loadFollowerCount() {
+    const { data, error } =
+      await supabaseClient.rpc("get_follower_count");
+
+    if (error) {
+      countElement.textContent = "تعذر تحميل عدد المتابعين";
+      return;
+    }
+
+    displayCount(data);
+  }
+
+  // التحقق من المتابعة السابقة على هذا المتصفح
+  try {
+    if (localStorage.getItem(followedKey) === "true") {
+      button.textContent = "أنت تتابع دفاتر تنس";
+      button.disabled = true;
+    }
+  } catch (error) {
+    console.warn("تعذر الوصول إلى التخزين المحلي.");
+  }
+
+  await loadFollowerCount();
+
+  // تسجيل المتابعة
+  button.addEventListener("click", async function () {
+
+    if (button.disabled) return;
+
+    button.disabled = true;
+    button.textContent = "جارٍ تسجيل المتابعة...";
+    showMessage("");
+
+    try {
+      let followerId = localStorage.getItem(followerIdKey);
+
+      if (!followerId) {
+        followerId = createFollowerId();
+        localStorage.setItem(followerIdKey, followerId);
+      }
+
+      const { data, error } = await supabaseClient.rpc(
+        "follow_magazine",
+        { p_follower_id: followerId }
+      );
+
+      if (error) {
+        throw error;
+      }
+
+      localStorage.setItem(followedKey, "true");
+
+      button.textContent = "أنت تتابع دفاتر تنس";
+      showMessage("شكراً لمتابعتك مجلة دفاتر تنس.");
+
+      displayCount(data);
+
+    } catch (error) {
+      console.error("Follow error:", error);
+
+      button.disabled = false;
+      button.textContent = "تابع المجلة";
+      showMessage("تعذرت المتابعة الآن. حاول مرة أخرى.");
+    }
+  });
+
+});
+</script>
+
 </body>
 </html>
